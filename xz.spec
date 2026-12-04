@@ -31,8 +31,8 @@
 
 Summary:	XZ utils
 Name:		xz
-Version:	5.8.4
-Release:	8
+Version:	5.8.5
+Release:	1
 License:	Public Domain
 Group:		Archiving/Compression
 URL:		https://tukaani.org/xz/
@@ -49,7 +49,6 @@ Patch4:		speedup.patch
 # needed by check suite
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	diffutils
@@ -142,7 +141,8 @@ Static libraries for liblzma.
 %prep
 %autosetup -p1
 
-[ -e configure ] || ./autogen.sh
+# slibtoolize provides the libtool bootstrap. GNU libtool is not required.
+[ -e configure ] || LIBTOOLIZE=slibtoolize ./autogen.sh
 
 %if %{with compat32}
 export CONFIGURE_TOP="$(pwd)"
