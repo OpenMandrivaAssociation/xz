@@ -32,10 +32,10 @@
 Summary:	XZ utils
 Name:		xz
 Version:	5.8.5
-Release:	1
+Release:	2
 License:	Public Domain
 Group:		Archiving/Compression
-URL:		https://tukaani.org/xz/
+URL:		https://github.com/tukaani-project/xz
 Source0:	https://github.com/tukaani-project/xz/archive/refs/tags/v%{version}.tar.gz
 Source2:	%{name}.rpmlintrc
 # dropped (no longer applies): Patch0:		xz-5.2.0-text-tune.patch
